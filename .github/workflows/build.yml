@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.7'
       - run: unzip -o "TimeWarp*.zip" -d project
+      - run: sed -i 's/Process p = (Process)/java.lang.Process p = (java.lang.Process)/' project/app/src/main/java/com/example/timewarp/MainActivity.java
       - run: gradle -p project assembleDebug
       - uses: actions/upload-artifact@v4
         with:
