@@ -12,7 +12,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - run: unzip -o TimeWarp2.zip -d project
+      - name: Giải nén
+        run: |
+          for f in *.zip; do
+            if unzip -l "$f" | grep -q BubbleService; then unzip -o "$f" -d project; fi
+          done
+          if [ ! -d project ]; then echo "::error::Chưa tải TimeWarp2.zip lên"; exit 1; fi
       - run: gradle -p project assembleDebug
       - uses: actions/upload-artifact@v4
         with:
